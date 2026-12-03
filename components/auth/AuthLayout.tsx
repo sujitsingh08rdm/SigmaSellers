@@ -42,7 +42,7 @@ const AuthLayout = ({
   }
 
   return (
-    <main className="flex items-center justify-center min-h-screen bg-linear-to-br from-indigo-200 to-blue-100 p-3 sm:p-6 md:p-8">
+    <main className="flex items-center justify-center min-h-screen bg-linear-to-br from-indigo-100 to-blue-100 p-3 sm:p-6 md:p-8">
       <section className="w-full max-w-md rounded-xl border border-zinc-200 p-5 shadow-lg bg-blue-50 md:p-8">
         {/* branding +heading */}
         <header className="mb-6 flex items-start justify-between gap-4 md:mb-8">

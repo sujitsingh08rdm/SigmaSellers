@@ -1,3 +1,5 @@
+import Homepage from "@/components/homepage/Homepage";
+
 export default function Home() {
-  return <div>App Page</div>;
+  return <Homepage />;
 }
