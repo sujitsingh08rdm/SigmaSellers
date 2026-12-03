@@ -1,7 +1,10 @@
 import httpRequest from "../http-request/axios-http-request";
 
-const Fetcher = async (url: string) => {
-  const { data } = await httpRequest.get(url);
+const Fetcher = async ([url, params]: [string, Record<string, unknown>]) => {
+  const { data } = await httpRequest.get(url, {
+    params,
+  });
+
   return data;
 };
 
