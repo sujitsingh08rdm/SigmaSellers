@@ -6,6 +6,7 @@ import { store } from "./index";
 import { setUser, clearUser } from "./auth-slice";
 import httpRequest from "@/lib/http-request/axios-http-request";
 import type { UserInterface } from "@/types/auth.types";
+import RoleBasedRedirect from "./role-based-redirect";
 
 /**
  * Restores the session on page load and rotates cookies while the user is active.
@@ -41,25 +42,38 @@ function AuthInitializer({ children }: { children: React.ReactNode }) {
       lastActivity.current = Date.now();
     };
 
-    const activityEvents = ["mousemove", "keydown", "click", "scroll", "touchstart"];
-    activityEvents.forEach((event) => window.addEventListener(event, markActive, { passive: true }));
+    const activityEvents = [
+      "mousemove",
+      "keydown",
+      "click",
+      "scroll",
+      "touchstart",
+    ];
+    activityEvents.forEach((event) =>
+      window.addEventListener(event, markActive, { passive: true }),
+    );
 
     // Rotate both tokens every 10 minutes only if the user has recently been active.
-    const interval = window.setInterval(async () => {
-      const isActive = Date.now() - lastActivity.current < 10 * 60 * 1000;
-      if (isActive && document.visibilityState === "visible") {
-        try {
-          await httpRequest.post("/auth/refresh-token");
-        } catch {
-          store.dispatch(clearUser());
+    const interval = window.setInterval(
+      async () => {
+        const isActive = Date.now() - lastActivity.current < 10 * 60 * 1000;
+        if (isActive && document.visibilityState === "visible") {
+          try {
+            await httpRequest.post("/auth/refresh-token");
+          } catch {
+            store.dispatch(clearUser());
+          }
         }
-      }
-    }, 10 * 60 * 1000);
+      },
+      10 * 60 * 1000,
+    );
 
     return () => {
       mounted = false;
       window.clearInterval(interval);
-      activityEvents.forEach((event) => window.removeEventListener(event, markActive));
+      activityEvents.forEach((event) =>
+        window.removeEventListener(event, markActive),
+      );
     };
   }, []);
 
@@ -69,7 +83,10 @@ function AuthInitializer({ children }: { children: React.ReactNode }) {
 export default function Providers({ children }: { children: React.ReactNode }) {
   return (
     <Provider store={store}>
-      <AuthInitializer>{children}</AuthInitializer>
+      <AuthInitializer>
+        <RoleBasedRedirect />
+        {children}
+      </AuthInitializer>
     </Provider>
   );
 }

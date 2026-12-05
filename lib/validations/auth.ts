@@ -8,7 +8,7 @@ const passwordSchema = z
 
 export const signupSchema = z.object({
   name: z.string().trim().min(2, "Enter your name"),
-  email: z.string().trim().email("Enter a valid email"),
+  email: z.email("Enter a valid email"),
   password: passwordSchema,
 });
 

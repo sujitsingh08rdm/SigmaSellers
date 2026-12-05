@@ -11,9 +11,15 @@ export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
   const appPanel = pathname.startsWith("/app");
+  const adminPanel = pathname.startsWith("/admin");
 
   // Not authenticated → redirect to login
   if (!accessToken && !refreshToken && appPanel) {
+    return res.redirect(new URL("/auth/login", req.url));
+  }
+
+  // Not authenticated → redirect to login
+  if (!accessToken && !refreshToken && adminPanel) {
     return res.redirect(new URL("/auth/login", req.url));
   }
 
@@ -21,5 +27,5 @@ export function proxy(req: NextRequest) {
 }
 
 export const config: MiddlewareConfig = {
-  matcher: ["/auth/:path*", "/app/:path*"],
+  matcher: ["/auth/:path*", "/app/:path*", "/admin/:path*"],
 };

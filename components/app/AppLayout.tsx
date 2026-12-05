@@ -21,6 +21,7 @@ import type { RootState, AppDispatch } from "@/store";
 import { clearUser } from "@/store/auth-slice";
 import httpRequest from "@/lib/http-request/axios-http-request";
 import { cn } from "@/lib/utils";
+import FullScreenLoader from "../shared/FullScreenLoader";
 
 const APP_BASE = "/app";
 
@@ -138,7 +139,9 @@ const AppLayout = ({ children }: ChildrenInterface) => {
     }
   };
 
-  if (isLoading || !isAuthenticated) return null; // or a spinner
+  if (isLoading || !isAuthenticated || !user || user.role !== "user") {
+    return <FullScreenLoader />;
+  }
 
   return (
     <div className="h-dvh flex flex-col overflow-hidden">
