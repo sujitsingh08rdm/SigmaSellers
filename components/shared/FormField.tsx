@@ -25,7 +25,7 @@ const FormField = ({
     <div>
       <label
         htmlFor={inputId}
-        className="mb-2 block text-sm font-semibold text-zinc-700"
+        className="mb-2 mt-2 block text-sm font-semibold text-zinc-700"
       >
         {label}
       </label>

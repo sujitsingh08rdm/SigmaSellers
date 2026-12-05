@@ -4,8 +4,13 @@ import { useRouter } from "next/navigation";
 import Card from "../shared/Card";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { useSelector } from "react-redux";
+import { RootState } from "@/store";
+import { IMAGE_BASE } from "../admin/AdminProducts";
 
 const ProductModal = ({ product, handleClose }: any) => {
+  const { user } = useSelector((state: RootState) => state.auth);
+
   const router = useRouter();
   const [selectedImage, setSelectedImage] = useState(0);
 
@@ -26,7 +31,7 @@ const ProductModal = ({ product, handleClose }: any) => {
       onClick={handleClose}
     >
       <div
-        className="relative max-w-lg w-full overflow-hidden z-40"
+        className="relative max-w-2xl w-full overflow-hidden z-40"
         onClick={(e) => e.stopPropagation()}
       >
         <Card
@@ -41,13 +46,13 @@ const ProductModal = ({ product, handleClose }: any) => {
                 <button
                   key={index}
                   className={cn(
-                    "w-full h-18 overflow-hidden rounded-xl",
+                    "w-full h-20 overflow-hidden rounded-xl",
                     `${selectedImage === index ? "ring-4 ring-indigo-400" : "opacity-80 hover:opacity-95"}`,
                   )}
                   onClick={() => setSelectedImage(index)}
                 >
                   <Image
-                    src={image}
+                    src={`${IMAGE_BASE}/${image}`}
                     alt={`image-${index}`}
                     width={480}
                     height={200}
@@ -59,9 +64,9 @@ const ProductModal = ({ product, handleClose }: any) => {
             </div>
             <div className="col-span-3">
               {/* single image */}
-              <div className="w-full h-60 overflow-hidden rounded-xl">
+              <div className="w-full h-80 overflow-hidden rounded-xl">
                 <Image
-                  src={product.images[selectedImage]}
+                  src={`${IMAGE_BASE}/${product.images[selectedImage]}`}
                   alt="image"
                   width={480}
                   height={200}
@@ -103,8 +108,21 @@ const ProductModal = ({ product, handleClose }: any) => {
             </div>
           </div>
           <div className="space-y-2">
-            <Button onClick={() => router.push("/auth/login")} className="mt-2">
-              Get Started
+            <Button
+              onClick={() => {
+                !user
+                  ? router.push("/auth/login")
+                  : user.role === "admin"
+                    ? router.push(`/admin/products/${product._id}/edit`)
+                    : "Buy Now";
+              }}
+              className="mt-2"
+            >
+              {!user
+                ? "Get Started"
+                : user.role === "admin"
+                  ? "Edit Details"
+                  : "Buy Now"}
             </Button>
             <Button
               className="bg-gray-500 hover:bg-gray-700"
