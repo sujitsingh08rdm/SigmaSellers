@@ -8,11 +8,22 @@ import { useSelector } from "react-redux";
 import { RootState } from "@/store";
 import { IMAGE_BASE } from "../admin/AdminProducts";
 
-const ProductModal = ({ product, handleClose }: any) => {
+const ProductModal = ({
+  product,
+  handleClose,
+  cartItems,
+  handleAddToCart,
+}: any) => {
   const { user } = useSelector((state: RootState) => state.auth);
 
   const router = useRouter();
   const [selectedImage, setSelectedImage] = useState(0);
+  console.log(cartItems);
+
+  const cartItem = cartItems?.find(
+    (item: any) =>
+      String(item.product?._id ?? item.product) === String(product._id),
+  );
 
   useEffect(() => {
     const onKeydown = (e: KeyboardEvent) => e.key === "Escape" && handleClose();
@@ -111,18 +122,25 @@ const ProductModal = ({ product, handleClose }: any) => {
             <Button
               onClick={() => {
                 !user
-                  ? router.push("/auth/login")
+                  ? router.push("/auth/signup")
                   : user.role === "admin"
                     ? router.push(`/admin/products/${product._id}/edit`)
-                    : "Buy Now";
+                    : cartItem
+                      ? null
+                      : handleAddToCart(product._id);
               }}
-              className="mt-2"
+              className={cn(
+                "mt-2",
+                cartItem && "bg-rose-500 hover:bg-rose-600",
+              )}
             >
               {!user
                 ? "Get Started"
                 : user.role === "admin"
                   ? "Edit Details"
-                  : "Buy Now"}
+                  : cartItem
+                    ? "Added To Cart"
+                    : "Add To Cart"}
             </Button>
             <Button
               className="bg-gray-500 hover:bg-gray-700"

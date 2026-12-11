@@ -1,6 +1,6 @@
 "use client";
 
-import { ChangeEvent, SyntheticEvent, useEffect, useState } from "react";
+import { ChangeEvent, SyntheticEvent, useState } from "react";
 import axios from "axios";
 import AuthLayout from "./AuthLayout";
 import Link from "next/link";
@@ -14,7 +14,6 @@ import { useRouter } from "next/navigation";
 import { useDispatch } from "react-redux";
 import type { AppDispatch } from "@/store";
 import { setUser } from "@/store/auth-slice";
-import type { UserInterface } from "@/types/auth.types";
 
 const FIELDS = [
   {
@@ -49,8 +48,8 @@ const Login = () => {
       setErrors({});
 
       await httpRequest.post("/auth/login", data);
-      const session = await httpRequest.get<UserInterface>("/auth/session");
-      dispatch(setUser(session.data));
+      const session = await httpRequest.get("/auth/session");
+      dispatch(setUser(session.data.user));
       setLoading(false);
 
       router.replace("/app");
