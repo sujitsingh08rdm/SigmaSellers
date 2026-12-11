@@ -17,6 +17,7 @@ import ProductSearchResult from "../shared/ProductSearch";
 import Fetcher from "@/lib/fetcher/swr-fetcher";
 import FullScreenLoader from "../shared/FullScreenLoader";
 import NoDataFound from "../shared/NoDataFound";
+import { IMAGE_BASE } from "../admin/AdminProducts";
 
 const CATEGORIES = ["cloths", "electronics", "groceries", "household"];
 
@@ -207,7 +208,7 @@ const Homepage = () => {
                 >
                   <div className="w-full h-50 overflow-hidden rounded-xl">
                     <Image
-                      src={product.images[0]}
+                      src={`${IMAGE_BASE}/${product.images[0]}`}
                       alt="image"
                       width={480}
                       height={200}

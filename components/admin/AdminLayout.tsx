@@ -236,17 +236,18 @@ const AdminLayout = ({ children }: ChildrenInterface) => {
             searchOpen ? "hidden" : "flex",
           )}
         >
-          <div className="flex flex-col items-center">
+          <div className="hidden md:flex flex-col items-center">
             <h2 className="text-base font-bold text-gray-700">Sigma Sellers</h2>
-            <p className="text-sm font-bold text-gray-500">Admin portal</p>
+            <p className="text-xs md:text-sm font-bold text-gray-500">
+              Admin portal
+            </p>
           </div>
           <Link
-            className="bg-indigo-400 px-2 py-1 rounded-lg hover:bg-indigo-500 font-semibold"
+            className="text-xs px-1 py-0.5 bg-indigo-500 md:text-sm md:px-2 md:py-1 rounded-lg hover:bg-indigo-600 font-semibold"
             href="/admin/products/new"
           >
             Add Product
           </Link>
-
           <div className="relative" ref={profileRef}>
             <button
               onClick={() => setShowProfile((prev) => !prev)}

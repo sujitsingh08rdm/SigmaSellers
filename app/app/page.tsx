@@ -1,7 +1,7 @@
-import Dashboard from "./dashboard/page";
+import UserProductsRouter from "./products/page";
 
 const AppRouter = () => {
-  return <Dashboard />;
+  return <UserProductsRouter />;
 };
 
 export default AppRouter;
