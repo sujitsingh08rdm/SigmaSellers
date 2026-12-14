@@ -33,8 +33,7 @@ const EditStockModal = ({ product, onClose, onUpdated }: any) => {
         stocks: s,
         threshold: t,
       });
-      console.log(data);
-
+      
       if (data.success) {
         toast.success(data.message);
         await onUpdated();

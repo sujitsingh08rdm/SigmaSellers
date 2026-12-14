@@ -136,6 +136,7 @@ const UserCart = () => {
       const prices = [];
       const discounts = [];
       const quantities = [];
+      const stocks = [];
 
       const isArr = Array.isArray(cartData);
 
@@ -145,6 +146,7 @@ const UserCart = () => {
           prices: [cartData.product.price],
           discounts: [cartData.product.discount],
           quantities: [1],
+          stocks: [1],
         };
       }
 
@@ -153,6 +155,7 @@ const UserCart = () => {
         prices.push(item.product.price);
         discounts.push(item.product.discount);
         quantities.push(item.quantity);
+        stocks.push(item.product.stocks);
       }
 
       return {
@@ -160,6 +163,7 @@ const UserCart = () => {
         prices,
         discounts,
         quantities,
+        stocks,
       };
     };
 

@@ -1,15 +1,7 @@
 "use client";
 
 import Fetcher from "@/lib/fetcher/swr-fetcher";
-import {
-  Users,
-  ShieldCheck,
-  UserRound,
-  Mail,
-  Phone,
-  MapPin,
-  CalendarDays,
-} from "lucide-react";
+import { Mail, Phone, MapPin, CalendarDays } from "lucide-react";
 import useSWR from "swr";
 import moment from "moment";
 import FullScreenLoader from "../shared/FullScreenLoader";
@@ -33,7 +25,7 @@ interface UserInterface {
 
 const AdminUsers = () => {
   const { data, isLoading, error } = useSWR(["/auth/get-users", {}], Fetcher);
-  console.log(data);
+ 
 
   const users: UserInterface[] = data?.users ?? [];
 
