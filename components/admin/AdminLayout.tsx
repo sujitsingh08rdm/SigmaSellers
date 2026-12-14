@@ -60,12 +60,12 @@ const SIDEBAR_MENU = [
     label: "Users",
     icon: <Users />,
   },
-  {
-    id: "06",
-    href: `${APP_BASE}/settings`,
-    label: "Settings",
-    icon: <Settings />,
-  },
+  // {
+  //   id: "06",
+  //   href: `${APP_BASE}/settings`,
+  //   label: "Settings",
+  //   icon: <Settings />,
+  // },
 ];
 
 const AdminLayout = ({ children }: ChildrenInterface) => {

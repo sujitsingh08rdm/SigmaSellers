@@ -153,7 +153,7 @@ const ProductForm = ({ product }: Props) => {
         toast.error(data.message);
       }
     } catch (error: any) {
-      console.log(error.message);
+      
       catchError(error);
     }
   };
