@@ -12,6 +12,7 @@ import {
   ShoppingCartIcon,
   ShoppingBasketIcon,
   Map,
+  Sparkles,
 } from "lucide-react";
 
 import Logo from "../shared/Logo";
@@ -29,6 +30,7 @@ import FullScreenLoader from "../shared/FullScreenLoader";
 import useSWR from "swr";
 import Fetcher from "@/lib/fetcher/swr-fetcher";
 import { CART_COUNT_KEY } from "@/lib/constants";
+import UserAiChat from "./UserAiChat";
 
 const APP_BASE = "/app";
 
@@ -58,6 +60,12 @@ const SIDEBAR_MENU = [
     label: "Settings",
     icon: <Settings />,
   },
+  {
+    id: "05",
+    href: `${APP_BASE}/ai-user-chat`,
+    label: "Chat With AI",
+    icon: <Sparkles />,
+  },
 ];
 
 const AppLayout = ({ children }: ChildrenInterface) => {
@@ -81,8 +89,6 @@ const AppLayout = ({ children }: ChildrenInterface) => {
   const { user, isAuthenticated, isLoading } = useSelector(
     (state: RootState) => state.auth,
   );
-
-  console.log(user);
 
   const logout = async () => {
     try {

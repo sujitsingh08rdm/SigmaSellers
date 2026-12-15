@@ -4,12 +4,10 @@ import { cn } from "@/lib/utils";
 import { ArrowLeft, Search, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import useSWR from "swr";
 
 import Logo from "../shared/Logo";
 import Button from "../shared/Button";
 import ProductSearchResult from "../shared/ProductSearch";
-import Fetcher from "@/lib/fetcher/swr-fetcher";
 import SingleProduct from "../shared/SingleProduct";
 
 const singleProduct = {
